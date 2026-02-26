@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Миха VN</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* Фон */
+#background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("bg.jpg") center/cover no-repeat;
+}
+
+/* Персонаж */
+#character {
+    position: fixed;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 70vh;
+}
+
+/* Текстовое окно */
+#textbox {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+}
+
+#name {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #4fc3f7;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #444;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<img id="character" src="miha.png">
+
+<div id="textbox">
+    <div id="name"></div>
+    <div id="text"></div>
+    <div id="choices"></div>
+</div>
+
+<script>
+
+const story = {
+    start: {
+        name: "Миха",
+        text: "Мне нужно кое-что признать... Я обкакался.",
+        choices: [
+            { text: "Что?!", next: "react1" },
+            { text: "Ладно...", next: "react2" }
+        ]
+    },
+
+    react1: {
+        name: "Миха",
+        text: "Ну... бывает...",
+        choices: []
+    },
+
+    react2: {
+        name: "Миха",
+        text: "Спасибо за понимание.",
+        choices: []
+    }
+};
+
+function loadScene(sceneName) {
+    const scene = story[sceneName];
+    document.getElementById("name").innerText = scene.name;
+    document.getElementById("text").innerText = scene.text;
+
+    const choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+
+    if (scene.choices.length === 0) {
+        const restart = document.createElement("button");
+        restart.innerText = "Начать заново";
+        restart.onclick = () => loadScene("start");
+        choicesDiv.appendChild(restart);
+        return;
+    }
+
+    scene.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.innerText = choice.text;
+        btn.onclick = () => loadScene(choice.next);
+        choicesDiv.appendChild(btn);
+    });
+}
+
+loadScene("start");
+
+</script>
+
+</body>
+</html>
